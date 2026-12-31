@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>MOVA | Present Freely.</title>
+    <meta name="description" content="Present your slides in the browser and control them with simple hand gestures." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M23 31 20.5 12' fill='none' stroke='%23ffbf3f' stroke-width='13' stroke-linecap='round' /%3E%3Crect x='16' y='24' width='26' height='34.5' rx='9' fill='%23ffbf3f' /%3E%3Crect x='3' y='28' width='12' height='28' rx='4' fill='%236d60ff' /%3E%3Cg fill='%23ffbf3f' stroke='%23100d26' stroke-width='2.2'%3E%3Crect x='28' y='22.5' width='31' height='10.2' rx='5.1' /%3E%3Crect x='26' y='31.6' width='35' height='10.2' rx='5.1' /%3E%3Crect x='27.5' y='40.7' width='32' height='10.2' rx='5.1' /%3E%3Crect x='31' y='49.8' width='25' height='9.7' rx='4.850' /%3E%3C/g%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <!-- The logo: the same hand as the 3D one. -->
+      <symbol id="logo" viewBox="0 0 64 64">
+        <path d="M23 31 20.5 12" fill="none" stroke="#ffbf3f" stroke-width="13" stroke-linecap="round" />
+        <rect x="16" y="24" width="26" height="34.5" rx="9" fill="#ffbf3f" />
+        <rect x="3" y="28" width="12" height="28" rx="4" fill="#6d60ff" />
+        <g fill="#ffbf3f" stroke="var(--behind, #100d26)" stroke-width="2.2">
+          <rect x="28" y="22.5" width="31" height="10.2" rx="5.1" /><rect x="26" y="31.6" width="35" height="10.2" rx="5.1" />
+          <rect x="27.5" y="40.7" width="32" height="10.2" rx="5.1" /><rect x="31" y="49.8" width="25" height="9.7" rx="4.850" />
+        </g>
+      </symbol>
+      <symbol id="i-previous" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><rect x="2.500" y="6" width="13" height="12" rx="2.500" /><path d="M15.500 11l6-3.500v9l-6-3.500" /></symbol>
+      <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 12l4-8.5c1.7 0 2.5 1.2 2.2 2.8L12.6 9.500H18c1.3 0 2.2 1.2 1.9 2.500l-1.5 6.3c-.3 1-1.1 1.7-2.2 1.700H7" /></symbol>
+      <symbol id="i-side" viewBox="0 0 24 24"><rect x="2.500" y="5" width="19" height="14" rx="2.500" /><path d="M14.500 5v14" /></symbol>
+      <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></symbol>
+      <symbol id="i-end" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M12.500 18v-6M9.800 14.500l2.700-2.700 2.700 2.700" /></symbol>
+    </svg>
+
+    <div id="site">
+      <header class="top">
+        <a class="logo" href="#/" aria-label="MOVA home"><svg aria-hidden="true"><use href="#logo" /></svg>MOVA</a>
+        <ol id="progress" class="progress" aria-label="Your progress" hidden>
+          <li data-step="upload"><a href="#/upload">Slides</a></li>
+          <li data-step="setup"><a href="#/camera">Camera</a></li>
+          <li data-step="present"><span>Present</span></li>
+        </ol>
+      </header>
+
+      <main>
+        <!-- Landing -->
+        <div id="landing">
+          <section class="hero">
+            <h1 tabindex="-1">Present Freely.</h1>
+            <p class="what">Show your slides full screen with you on camera, and change them with a thumbs up. No remote, nothing to install.</p>
+            <div id="hero-demo" class="hero-demo">
+              <img src="./src/assets/hand-up.webp" width="720" height="720" alt="" />
+              <canvas id="hero-canvas" aria-hidden="true"></canvas>
+              <button id="hero-previous" class="arrow" type="button" aria-label="Previous slide"><svg class="icon"><use href="#i-previous" /></svg></button>
+              <button id="hero-next" class="arrow" type="button" aria-label="Next slide"><svg class="icon"><use href="#i-next" /></svg></button>
+            </div>
+            <div class="path">
+              <ol class="points">
+                <li data-part="slides">Add your slides</li>
+                <li data-part="camera">Check your camera</li>
+                <li data-part="hand">Present</li>
+              </ol>
+              <a class="button" href="#/upload">Start presenting</a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Upload -->
+        <section id="upload" class="flow" data-state="empty" hidden>
+          <h1 tabindex="-1">Add your slides</h1>
+          <p class="lead" id="upload-lead">Choose the PDF you want to present. It stays on this computer.</p>
+
+          <div class="pick">
+          <div>
+          <div id="dropzone" class="dropzone">
+            <label>
+              <input id="file" type="file" accept="application/pdf,.pdf" aria-describedby="upload-error" />
+              <img src="./src/assets/file.webp" width="150" height="150" alt="" />
+              <strong>Drop your PDF here</strong>
+              <span class="button">Browse files</span>
+            </label>
+          </div>
+          <p id="upload-error" class="error" role="alert"></p>
+          <p class="sample">No PDF ready? <button id="use-sample" type="button" class="link">Try the sample slides</button></p>
+          </div>
+          <div class="next-up">
+            <h2>What happens next</h2>
+            <ol class="points">
+              <li>Your slides appear here so you can check them</li>
+              <li>You see yourself on camera and get in position</li>
+              <li>Your slides open full screen with you in the corner</li>
+            </ol>
+            <p class="note">Slides in PowerPoint, Google Slides or Canva? Export or download them as a PDF first.</p>
+          </div>
+          </div>
+
+          <div class="file">
+            <div class="file-row">
+              <svg class="icon" aria-hidden="true"><use href="#i-file" /></svg>
+              <div class="file-text" role="status"><strong id="file-name"></strong><span id="file-details"></span></div>
+              <div class="file-actions">
+                <button id="replace-file" type="button" class="link">Replace</button>
+                <button id="remove-file" type="button" class="link">Remove</button>
+              </div>
+            </div>
+            <progress id="upload-progress" max="1" value="0" aria-label="Opening file"></progress>
+            <ol id="thumbnails" class="thumbnails" aria-label="Slides"></ol>
+          </div>
+          <div class="flow-bar">
+            <a class="link" href="#/">Back</a>
+            <p id="upload-hint">Add a PDF to continue.</p>
+            <a class="button file-next" href="#/camera">Next: check camera</a>
+          </div>
+        </section>
+
+        <!-- Camera -->
+        <section id="setup" class="flow setup" data-camera="off" hidden>
+          <h1 tabindex="-1">Check your camera</h1>
+          <p class="lead">Position your hand in front of the camera and make sure it is clearly visible.</p>
+          <div class="setup-grid">
+            <div class="preview">
+              <video id="preview" muted playsinline aria-label="Camera preview"></video>
+              <canvas id="preview-overlay" class="overlay" aria-hidden="true"></canvas>
+              <span id="rate" class="rate"></span>
+              <div class="preview-message">
+                <img src="./src/assets/webcam.webp" width="150" height="150" alt="" />
+                <strong id="camera-title">Camera is off</strong>
+                <p id="camera-message">Turn it on to check how you'll appear. Nothing is recorded.</p>
+                <button id="camera-start" type="button" class="button">Turn on camera</button>
+              </div>
+            </div>
+            <div class="setup-side">
+              <p class="camera-status" role="status"><i></i><span id="camera-status">Camera is off</span></p>
+              <label id="camera-choice" class="camera-choice" hidden>Camera <select id="camera-select"></select></label>
+              <div id="try" class="try" role="status">
+                <img src="./src/assets/hand-up.webp" width="64" height="64" alt="" />
+                <span id="try-text">Hold up a thumbs up to try it</span>
+              </div>
+              <div class="position">
+                <ul>
+                  <li>Stand where you'll present</li>
+                  <li>Keep your whole hand in the picture</li>
+                  <li>Face a light, not a window behind you</li>
+                </ul>
+              </div>
+              <button id="camera-stop" type="button" class="link">Turn off camera</button>
+            </div>
+          </div>
+          <div class="flow-bar">
+            <a class="link" href="#/upload">Back</a>
+            <p>👍 next slide, 👎 back. <kbd>←</kbd> <kbd>→</kbd> work too, <kbd>Esc</kbd> finishes.</p>
+            <button id="start" type="button" class="button button-quiet">Present without camera</button>
+          </div>
+        </section>
+
+        <!-- Finished -->
+        <section id="done" class="flow done" hidden>
+          <img src="./src/assets/hand-up.webp" width="300" height="300" alt="" />
+          <h1 tabindex="-1">Presentation finished</h1>
+          <p class="lead">Your camera is off. <span id="done-file"></span> is still loaded if you want another go.</p>
+          <div class="actions">
+            <a class="button" href="#/camera">Present again</a>
+            <a class="button button-quiet" href="#/upload">Change slides</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Presentation -->
+    <div id="stage" class="stage" tabindex="-1" role="region" aria-label="MOVA presentation" data-camera="hidden" hidden>
+      <div id="slide-area" class="slide-area"></div>
+      <div id="camera-tile" class="camera-tile" data-corner="bottom-right"><video id="stage-video" muted playsinline aria-label="Your camera"></video><canvas id="stage-overlay" class="overlay" aria-hidden="true"></canvas></div>
+      <p id="feedback" class="feedback" role="status" hidden><i></i><span id="feedback-text"></span></p>
+      <div id="toolbar" class="toolbar" role="toolbar" aria-label="Presentation controls">
+        <span class="logo"><svg aria-hidden="true"><use href="#logo" /></svg>MOVA</span>
+        <button id="stage-previous" type="button" aria-label="Previous slide" title="Previous slide (←)"><svg class="icon"><use href="#i-previous" /></svg></button>
+        <span id="stage-count" class="count" role="status"></span>
+        <button id="stage-next" type="button" aria-label="Next slide" title="Next slide (→)"><svg class="icon"><use href="#i-next" /></svg></button>
+        <hr />
+        <button id="stage-camera" type="button" aria-label="Show camera" title="Camera (C)"><svg class="icon"><use href="#i-camera" /></svg></button>
+        <button id="stage-hand" type="button" aria-label="Hand control" title="Hand control (G)"><svg class="icon"><use href="#i-hand" /></svg></button>
+        <button id="stage-side" type="button" aria-label="Camera beside slide" title="Camera beside slide (S)"><svg class="icon"><use href="#i-side" /></svg></button>
+        <button id="stage-fullscreen" type="button" aria-label="Full screen" title="Full screen (F)"><svg class="icon"><use href="#i-full" /></svg></button>
+        <button id="stage-end" type="button" aria-label="End presentation" title="End presentation (Esc)"><svg class="icon"><use href="#i-end" /></svg></button>
+      </div>
+      <dialog id="end-dialog" aria-labelledby="end-title">
+        <h2 id="end-title">End the presentation?</h2>
+        <p>Your slides stay loaded, so you can present again.</p>
+        <div class="actions">
+          <button id="keep-presenting" type="button" class="button" autofocus>Keep presenting</button>
+          <button id="end-presentation" type="button" class="button button-quiet">End presentation</button>
+        </div>
+      </dialog>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

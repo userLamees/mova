@@ -1,0 +1,25 @@
+<!doctype html>
+<title>Clay stills</title>
+<canvas id="c" width="900" height="900"></canvas>
+<script type="module">
+  // Used by tools/make_stills.py to render the clay pictures in src/assets.
+  import { PerspectiveCamera, Scene } from "three";
+  import * as clay from "/src/clay.ts";
+  const renderer = clay.makeRenderer(document.getElementById("c"));
+  renderer.setSize(900, 900, false);
+  const camera = new PerspectiveCamera(26, 1, 0.1, 50);
+  camera.position.z = 9.4;
+  const scenes = {
+    "hand-up": () => { const g = clay.makeHand(); g.position.set(0.3, -0.32, 0); g.scale.setScalar(1.08); g.rotation.set(0.06, -0.22, 0); return g; },
+    "hand-down": () => { const g = clay.makeHand(); g.position.set(-0.3, 0.32, 0); g.scale.setScalar(1.08); g.rotation.set(-0.06, 0.22, Math.PI); return g; },
+    file: () => { const g = clay.makeFile(); g.rotation.set(0.12, -0.42, 0.06); g.scale.setScalar(1.25); return g; },
+    webcam: () => { const g = clay.makeWebcam(); g.rotation.set(0.12, 0.42, 0); g.scale.setScalar(1.22); return g; },
+  };
+  window.still = (name) => {
+    const scene = new Scene();
+    clay.lightScene(scene, renderer);
+    scene.add(scenes[name]());
+    renderer.render(scene, camera);
+    return renderer.domElement.toDataURL("image/png");
+  };
+</script>
