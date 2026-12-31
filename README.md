@@ -1,5 +1,7 @@
 # MOVA
 
+**[Open MOVA](https://userlamees.github.io/mova/)** or **[try the model with Gradio](https://colab.research.google.com/github/userLamees/mova/blob/main/gradio_colab.ipynb)**
+
 **Present Freely.** Present your slides in the browser and change them with your hand.
 
 | Gesture | Action |
@@ -24,9 +26,9 @@ python app.py
 ## Publish it
 
 - **MOVA on GitHub Pages:** push to the `main` branch, open Settings, then Pages, and set Source to **GitHub Actions**. The link appears in the Actions tab.
-- **MOVA and Gradio on Hugging Face Spaces:** create a Space with the Gradio SDK and upload this folder. Keep the README that the Space creates.
+- **Gradio with a public link:** open [gradio_colab.ipynb](https://colab.research.google.com/github/userLamees/mova/blob/main/gradio_colab.ipynb) in Colab and choose Runtime, then Run all. The link works while the notebook is running.
 
-Slides and camera pictures stay in the browser. Only pictures and videos added to the `/test` page go to the computer running `app.py`.
+Slides and camera pictures stay in the browser. Only pictures and videos added to the Gradio page go to the computer that runs it.
 
 ## Keys
 
@@ -72,7 +74,9 @@ npm run build:offline   # one file that opens with a double-click, without inter
 
 | File | What it does |
 |---|---|
-| `app.py` | Serves MOVA and the Gradio page |
+| `app.py` | Runs MOVA and the Gradio page on your computer |
+| `model_test.py` | The Gradio page |
+| `gradio_colab.ipynb` | Runs the Gradio page in Colab with a public link |
 | `src/config.ts` | Gesture IDs, confidence and timings |
 | `src/detector.ts`, `src/detector.worker.ts` | Run the model on the camera |
 | `src/gestures.ts` | Decides when a gesture counts |
